@@ -1,12 +1,14 @@
 package App.Utility.Interfaces;
 
+import App.Player;
+import App.Utility.Menu.Menus.Dynamic.MainMenu;
+
 public interface RequiresPlayer {
 
-    String getName();
-
-    default void requiresPlayer(String player) {
+    default void requiresPlayer(Player player) {
         if (player == null) {
-            throw new IllegalStateException(getName() + " menu requires a player.");
+            System.out.println("This menu requires a player.");
+            /* Handle more logic here later */
         }
     }
 

@@ -1,19 +1,38 @@
 package App;
 
+import App.Utility.Dynamics.BasicOptions;
 import App.Utility.Interfaces.ExitableMenu;
+import App.Utility.Inventory;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Data {
 
-    private final List<String> players;
-
-    public Data() {
-        this.players = new ArrayList<>();
+    private final List<Player> players = new ArrayList<>();
+    private final BasicOptions collectibles = new BasicOptions();
+    {
+        /* Just a dummy list of items to collect, to be sources from Locations, Chests, etc later */
+        collectibles.addAll(Arrays.asList(
+                "Bronze Sword",
+                "Apple",
+                "Banana",
+                "Iron Shield"
+        ));
     }
 
-    public List<String> getPlayers() { return players; }
+    public Data() {}
+
+    public List<Player> getPlayers() { return players; }
+    public BasicOptions getCollectibles() { return collectibles; }
+    public List<String> getPlayerNames() {
+        List<String> names = new ArrayList<>();
+        for (Player player : getPlayers()) {
+            names.add(player.getName());
+        }
+        return names;
+    }
 
     private final static List<String> forbiddenNames = List.of(
         ExitableMenu.EXIT,
@@ -39,7 +58,7 @@ public class Data {
             System.out.println("This player name is already taken.");
             return false;
         }
-        players.add(player);
+        players.add(new Player(player));
         return true;
     }
 

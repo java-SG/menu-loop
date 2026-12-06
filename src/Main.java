@@ -1,6 +1,6 @@
 import App.Data;
 import App.Utility.Menu.Menu;
-import App.Utility.Menu.Menus.MainMenu;
+import App.Utility.Menu.Menus.Dynamic.MainMenu;
 
 import static App.Utility.Generic.Output.displayMenu;
 
@@ -30,11 +30,12 @@ public class Main {
             displayMenu(menu);          /* Display menu with its options */
             menu = manageGame(menu);    /* Manages game state and update menu */
         }
+
     }
 
     private static Menu manageGame(Menu menu) {
-        menu = menu.choice();
-        if (menu == null) { game = false; }
+        menu = menu.choice();                   /* Initiate input for new, same or previous menu */
+        if (menu == null) { game = false; }     /* End game loop */
         return menu;
     }
 

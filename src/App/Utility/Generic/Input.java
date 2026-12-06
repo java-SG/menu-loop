@@ -4,6 +4,8 @@ import App.Utility.Interfaces.ExitableMenu;
 
 import java.util.Scanner;
 
+import static App.Utility.Generic.Validate.validChoice;
+
 public class Input {
 
     public static Scanner scanner = new Scanner(System.in);
@@ -26,22 +28,16 @@ public class Input {
         return choice - 1;
     }
 
-    public static boolean validChoice(Integer choice, int limit) {
-        if (choice == null) {
-            System.out.println("Invalid input. Enter a number.");
-            return false;
-        } else if (choice < 0 || choice > limit) {
-            System.out.println("Invalid choice, number is out of bounds.");
-            return false;
-        } else { return true; }
-    }
-
     /* Generic input for an int value */
     public static Integer intChoice() {
         String input = scanner.nextLine();
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException exception) {
+            /* todo:
+            * Adapt this to accept whichever type of exit option the menu should provide only,
+            * currently only statically accepting exit, even when the exit option is "Logout".
+            * */
             if (input.equalsIgnoreCase(ExitableMenu.EXIT)) {
                 return 0;
             }
